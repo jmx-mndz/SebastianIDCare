@@ -934,3 +934,125 @@ body:not(.is-loading) .header { animation-play-state: running; }
 .no-js .float-card { opacity: 1; }
 .hero__title { font-size: clamp(40px, 5.8vw, 78px); }
 @media (max-width: 599px) { .hero .eyebrow { font-size: 10.5px; letter-spacing: .1em; padding: 7px 12px 7px 10px; } }
+
+/* ==========================================================================
+   v3 — Team hero, telehealth & self-pay focus
+   ========================================================================== */
+.hero__sub { color: #fff; font-size: clamp(17px, 1.55vw, 20px); font-weight: 700; line-height: 1.45; max-width: 560px; margin-bottom: 14px; }
+.hero__lead { font-size: clamp(15.5px, 1.25vw, 17.5px); }
+.hero__chips { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.hero__phone { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .14); width: 100%; color: #fff; font-weight: 700; font-size: 16px; transition: color .25s; }
+.hero__phone .ic { color: var(--lime); }
+.hero__phone:hover { color: var(--lime); }
+@media (min-width: 600px) { .hero__chips { grid-template-columns: 1fr 1fr; gap: 10px 22px; } }
+
+/* Team photo frame (landscape, rounded) */
+.portrait--team { width: min(100%, 640px); }
+.portrait--team .portrait__frame { aspect-ratio: 3 / 2; border-radius: var(--r-lg); clip-path: inset(100% 0 0 0 round 32px); }
+.hero__visual.in .portrait--team .portrait__frame { clip-path: inset(0 0 0 0 round 32px); }
+.portrait--team .portrait__frame img { object-position: 50% 30%; }
+.portrait--team .portrait__frame::after { background: linear-gradient(180deg, transparent 60%, rgba(4, 15, 38, .45)); }
+.portrait--team .portrait__ring { inset: -12px; border-radius: 42px; }
+@keyframes ringPulseTeam { 50% { inset: -18px; opacity: .5; } }
+.portrait--team .portrait__ring { animation-name: ringPulseTeam; }
+.portrait--team .float-card--rating { left: -14px; top: -26px; }
+.portrait--team .float-card--doc { right: -12px; bottom: 22%; }
+.portrait--team .float-card--years { left: 8%; bottom: -26px; }
+@media (max-width: 599px) {
+  .portrait--team .float-card { padding: 10px 12px; font-size: 11px; }
+  .portrait--team .float-card strong { font-size: 13px; }
+  .portrait--team .float-card--years strong { font-size: 20px; }
+  .portrait--team .float-card--doc { bottom: auto; top: 56%; right: -6px; }
+  .portrait--team .float-card--rating { left: -6px; top: -20px; }
+  .portrait--team .float-card__icon { width: 30px; height: 30px; border-radius: 9px; }
+}
+
+/* Mobile: photo moves up, right under the headline */
+@media (max-width: 1023px) {
+  .hero__in { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .hero__copy { display: contents; }
+  .hero__copy .eyebrow { order: 1; align-self: flex-start; }
+  .hero__title { order: 2; }
+  .hero__visual { order: 3; margin: 14px 0 44px; }
+  .hero__sub { order: 4; }
+  .hero__lead { order: 5; }
+  .hero__actions { order: 6; margin-top: 8px; }
+  .hero__chips { order: 7; }
+  .hero__phone { order: 8; }
+}
+@media (min-width: 1024px) {
+  .hero__in { grid-template-columns: 1fr 1.02fr; gap: 56px; }
+  .hero__title { font-size: clamp(44px, 5vw, 72px); }
+  .hero__phone { width: auto; border-top: 0; padding-top: 0; margin-top: 22px; }
+}
+
+/* Access strip just below the hero */
+.access { position: relative; z-index: 2; margin-top: -36px; padding-bottom: 28px; }
+.access__in { display: grid; gap: 14px; }
+.access__card {
+  position: relative; display: flex; flex-direction: column; padding: 28px 24px; border-radius: var(--r); background: #fff; overflow: hidden; isolation: isolate;
+  box-shadow: 0 24px 60px -28px rgba(6, 22, 52, .45); border: 1px solid var(--line);
+  transition: transform .55s var(--ease), box-shadow .55s var(--ease), border-color .4s;
+}
+.access__card:hover { transform: translateY(-6px); box-shadow: 0 30px 70px -26px rgba(11, 92, 240, .45); border-color: rgba(11, 92, 240, .35); }
+.access__icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--blue-50); color: var(--blue); margin-bottom: 18px; transition: background-color .4s, color .4s, transform .5s var(--ease); }
+.access__icon .ic { width: 26px; height: 26px; }
+.access__card:hover .access__icon { background: var(--blue); color: #fff; transform: rotate(-8deg); }
+.access__card h2 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 10px; }
+.access__card h2 em { color: var(--blue); }
+.access__card p { font-size: 15.5px; flex: 1; }
+.access__card .link-arrow { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.access__card:hover .link-arrow .ic { transform: translateX(5px); }
+@media (min-width: 820px) { .access__in { grid-template-columns: 1fr 1fr; gap: 20px; } .access__card { padding: 34px 34px 30px; } .access { margin-top: -56px; } }
+
+/* Telehealth + self-pay plans */
+.terms-care { background: var(--bg); }
+.plans { display: grid; gap: 18px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; padding: 32px 24px; border-radius: var(--r-lg); overflow: hidden; isolation: isolate; transition: transform .55s var(--ease), box-shadow .55s var(--ease); }
+.plan:hover { transform: translateY(-6px); }
+.plan--tele { background: radial-gradient(500px 300px at 100% 0%, rgba(43, 140, 255, .45), transparent 60%), var(--navy); color: rgba(255, 255, 255, .78); box-shadow: 0 40px 80px -40px rgba(6, 22, 52, .8); }
+.plan--pay { background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.plan--pay:hover { box-shadow: var(--shadow); }
+.plan__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.plan__icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: var(--blue); color: #fff; box-shadow: var(--shadow-blue); }
+.plan--tele .plan__icon { background: var(--lime); color: var(--navy); box-shadow: 0 14px 30px -12px rgba(200, 240, 45, .6); }
+.plan__icon .ic { width: 28px; height: 28px; }
+.plan__tag { margin: 0; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; background: var(--blue-50); color: var(--blue); }
+.plan--tele .plan__tag { background: rgba(255, 255, 255, .08); color: var(--lime); border: 1px solid rgba(255, 255, 255, .15); }
+.plan h3 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 14px; }
+.plan--tele h3 { color: #fff; }
+.plan--tele h3 em { color: var(--lime); }
+.plan--pay h3 em { color: var(--blue); }
+.plan > p { font-size: 16px; }
+.plan .btn { margin-top: auto; }
+.plan__note { font-size: 13.5px !important; opacity: .8; margin: 4px 0 22px; }
+.mini-steps { display: grid; gap: 10px; margin: 8px 0 18px; }
+.mini-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); font-size: 14.5px; transition: background-color .3s, border-color .3s; }
+.mini-steps li:hover { background: rgba(255, 255, 255, .09); border-color: rgba(200, 240, 45, .35); }
+.mini-steps li > span { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgba(200, 240, 45, .16); color: var(--lime); font-weight: 800; font-size: 13px; }
+.mini-steps strong { display: block; color: #fff; font-size: 15px; }
+.rates { display: grid; margin: 8px 0 16px; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; }
+.rates li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; font-size: 15.5px; color: var(--ink); font-weight: 600; transition: background-color .3s; }
+.rates li + li { border-top: 1px solid var(--line); }
+.rates li:hover { background: var(--blue-50); }
+.rates strong { flex: none; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--blue); background: var(--blue-50); }
+.rates strong.has-price { font-size: 20px; padding: 0; background: none; color: var(--ink); letter-spacing: -.02em; }
+@media (min-width: 900px) { .plans { grid-template-columns: 1fr 1fr; gap: 24px; } .plan { padding: 44px 40px; } }
+
+/* Team: 4 members */
+@media (min-width: 600px) and (max-width: 1023px) { .team__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .team__grid { grid-template-columns: repeat(4, 1fr); } .member h3 { font-size: 19px; } }
+.lead-doc__img img { object-position: 40% 12%; }
+
+/* Nav fits 6 links + CTA on small laptops */
+@media (min-width: 1024px) and (max-width: 1199px) { .nav a { padding: 10px 10px; font-size: 14px; } .brand { width: 170px; } }
+@media (prefers-reduced-motion: reduce) { .portrait--team .portrait__frame { clip-path: none; } }
+.no-js .portrait--team .portrait__frame { clip-path: none; }
+.portrait--team .float-card--doc { right: -14px; bottom: -28px; top: auto; }
+.portrait--team .float-card--years { left: -14px; bottom: -28px; }
+@media (min-width: 1024px) { .hero__actions .btn--lg { padding: 0 22px; font-size: 15px; } .hero__actions { gap: 10px; } }
+@media (max-width: 599px) {
+  .portrait--team .float-card--doc { display: none; }
+  .portrait--team .float-card--rating { left: auto; right: -6px; top: -22px; }
+  .portrait--team .float-card--years { left: -6px; bottom: -24px; }
+}

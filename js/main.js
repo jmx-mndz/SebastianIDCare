@@ -21,6 +21,9 @@
   if (C.phoneHref) setAll("[data-phone-link]", el => (el.href = "tel:" + C.phoneHref));
   if (C.fax) setAll("[data-fax]", el => (el.textContent = C.fax));
   if (C.bookingUrl) setAll("[data-book]", el => (el.href = C.bookingUrl));
+  if (C.telehealthUrl) setAll("[data-telehealth]", el => (el.href = C.telehealthUrl));
+  if (C.telehealthNote) setAll("[data-tele-note]", el => (el.textContent = C.telehealthNote));
+  if (Array.isArray(C.selfPayRates)) $$("[data-rate]").forEach((el, i) => { const v = (C.selfPayRates[i] || "").trim(); if (v) { el.textContent = v; el.classList.add("has-price"); } });
   if (C.reviewsUrl) setAll("[data-reviews]", el => (el.href = C.reviewsUrl));
   if (C.mapsUrl) setAll("[data-maps-link]", el => (el.href = C.mapsUrl));
   if (C.socials) setAll("[data-social]", el => { const u = C.socials[el.dataset.social]; if (u) el.href = u; });

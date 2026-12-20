@@ -18,6 +18,19 @@ window.SIC_CONFIG = {
   /* Online booking (Tebra). */
   bookingUrl: "https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_46402",
 
+  /* "Schedule a Telehealth Visit" buttons. Same Tebra page for now; patients
+     pick "Virtual visit" there. Change if Tebra gives a telehealth-only link. */
+  telehealthUrl: "https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_46402",
+
+  /* Telehealth note under the telehealth card. Once Dr. Thomas confirms the
+     states, e.g. "Available to patients located in Florida." */
+  telehealthNote: "",
+
+  /* Self-pay prices shown on the site, in the same order as the list:
+     new patient consultation, follow-up visit, telehealth visit.
+     Leave a value "" to show "Call for rate". Example: "$250". */
+  selfPayRates: ["", "", ""],
+
   /* Live reviews page (Tebra). */
   reviewsUrl: "https://www.tebra.com/care/provider/aisha-thomas-md-1619153541#reviews",
 
