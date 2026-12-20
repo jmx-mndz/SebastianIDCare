@@ -7,7 +7,7 @@ index.html          Home page: hero, about, services, team, patients, insurance,
 privacy.html        Privacy Policy (needed for A2P)
 terms.html          SMS Terms (needed for A2P)
 css/style.css       All styles (mobile-first; breakpoints 600 / 820 / 1024 / 1280 / 1600)
-js/config.js        ← EDIT THIS: phone, booking link, GHL webhook, packet link, socials
+js/config.js        ← EDIT THIS: phone, booking + telehealth links, self-pay rates, GHL webhook, packet link, socials
 js/main.js          Loader, scroll reveals, header, slider, form → GHL webhook
 assets/img/         Photos, logo files, favicon, social preview image
 assets/docs/        Put the new-patient packet PDF here if not using a GHL form
