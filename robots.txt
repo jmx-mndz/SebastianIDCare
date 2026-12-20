@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sebastianinfectiousdiseases.com/sitemap.xml
